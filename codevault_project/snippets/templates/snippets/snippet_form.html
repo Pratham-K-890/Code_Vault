@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card glass-card shadow-lg p-4 rounded-3">
+        <h2 class="heading mb-4">{{ form.instance.pk|yesno:"Edit Snippet,Create Snippet" }}</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small">
+                            {{ field.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-glass px-4">
+                Save
+            </button>
+            <a href="{% url 'snippet_list' %}" class="btn btn-outline-glass px-4">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Ensure page scrolls normally */
+html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto !important;
+}
+
+/* Container spacing */
+.container {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Glassmorphic Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px;
+    color: #fff;
+}
+
+/* Heading */
+.heading {
+    color: #00e676;  /* Soft green */
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Labels */
+.form-label {
+    color: #00e676;
+    font-weight: 600;
+}
+
+/* Inputs */
+.glass-card input,
+.glass-card select,
+.glass-card textarea {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(0, 230, 118, 0.6);
+    border-radius: 6px;
+    padding: 8px;
+    width: 100%;
+}
+
+.glass-card input:focus,
+.glass-card select:focus,
+.glass-card textarea:focus {
+    outline: none;
+    border-color: #00e676;
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.6);
+}
+
+/* Buttons */
+.btn-glass {
+    background-color: #00e676;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-glass:hover {
+    background-color: #00c853;
+    color: #fff;
+}
+
+.btn-outline-glass {
+    background: transparent;
+    color: #00e676;
+    border: 1px solid #00e676;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-outline-glass:hover {
+    background: #00e676;
+    color: #000;
+}
+</style>
+{% endblock %}

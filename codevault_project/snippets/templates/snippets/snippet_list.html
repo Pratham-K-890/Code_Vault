@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Clean green theme without neon glow */
+    .text-green {
+        color: #2ecc71 !important; /* flat modern green */
+        font-weight: bold;
+    }
+
+    .btn-green {
+        background: #2ecc71;
+        color: #000;
+        border: none;
+        font-weight: bold;
+        border-radius: 6px;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .btn-green:hover {
+        background: #27ae60;
+        transform: scale(1.03);
+    }
+
+    .badge-green {
+        background: #2ecc71;
+        color: #000;
+        border-radius: 4px;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    .border-green {
+        border: 1px solid #2ecc71 !important;
+    }
+
+    .matrix-card {
+        background: rgba(0, 0, 0, 0.75);
+        border: 1px solid #2ecc71;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        color: #fff;
+    }
+    .matrix-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Pagination styling */
+    .pagination .page-link {
+        background: #000;
+        color: #2ecc71;
+        border: 1px solid #2ecc71;
+    }
+    .pagination .page-link:hover {
+        background: #27ae60;
+        color: #fff;
+    }
+    .pagination .active .page-link {
+        background: #2ecc71 !important;
+        color: #000 !important;
+        font-weight: bold;
+    }
+    .pagination .disabled .page-link {
+        background: #111;
+        color: #666 !important;
+        border: 1px solid #333;
+    }
+</style>
+
+<h1 class="text-center text-green mb-4">All Snippets</h1>
+
+<!-- Search form -->
+<form method="get" class="mb-4">
+  <div class="input-group">
+    <input type="text" name="q" value="{{ query }}" class="form-control bg-dark text-light border-green" placeholder="Search snippets...">
+    <button class="btn btn-green" type="submit">Search</button>
+  </div>
+</form>
+
+<div class="row">
+  {% for snippet in page_obj %}
+  <div class="col-md-4 mb-4">
+    <div class="card matrix-card h-100">
+      <div class="card-body">
+        <h5 class="card-title text-green">{{ snippet.title }}</h5>
+
+        <h6 class="card-subtitle mb-2">
+            <span class="text-light">Language:</span>
+            <span class="text-green">{{ snippet.language }}</span>
+        </h6>
+
+        <p class="card-text">
+            <span class="text-light">Owner:</span>
+            <span class="text-green">{{ snippet.owner.username }}</span>
+        </p>
+
+        <p>
+            <span class="text-light">Tags:</span>
+            {% for tag in snippet.tags.all %}
+                <span class="badge badge-green">{{ tag.name }}</span>
+            {% empty %}
+                <span class="text-light">No tags</span>
+            {% endfor %}
+        </p>
+
+        <a href="{% url 'snippet_detail' snippet.pk %}" class="btn btn-green">View Details</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p class="text-light">No snippets found.</p>
+  {% endfor %}
+</div>
+
+<!-- Pagination controls -->
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">Previous</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      {% if page_obj.number == num %}
+        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+      {% else %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}">{{ num }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Next</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

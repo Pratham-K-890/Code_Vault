@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="home-card text-center">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success shadow-sm">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <h1 class="display-3 fw-bold">Welcome to CodeVault</h1>
+        <p class="lead fs-4">Your personal code snippet manager.</p>
+        <a href="{% url 'snippet_list' %}" class="btn btn-primary btn-lg w-100 mt-4">View Snippets</a>
+    </div>
+</div>
+
+<style>
+    .home-card {
+        background: rgba(0, 0, 0, 0.75);
+        border: 2px solid #20c997;
+        border-radius: 20px;
+        padding: 3rem 4rem;   /* Bigger padding */
+        max-width: 650px;    /* Wider card */
+        margin: auto;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+        color: #fff;
+        transform: scale(1.05); /* Slightly bigger by default */
+    }
+
+    .home-card h1 {
+        color: #00ff99;
+        font-size: 3rem; /* Larger text */
+    }
+
+    .home-card p {
+        color: #b5f5e0;
+        font-size: 1.3rem;
+    }
+
+    .btn-primary {
+        background-color: #20c997;
+        border: none;
+        font-weight: bold;
+        padding: 0.8rem 1.2rem;
+        font-size: 1.2rem;
+        transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #198754;
+        transform: scale(1.05);
+    }
+
+    .alert-success {
+        background-color: rgba(32, 201, 151, 0.1);
+        color: #20c997;
+        border: 1px solid #20c997;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}

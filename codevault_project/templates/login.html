@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Glassmorphic login card */
+    .login-card {
+        background: rgba(0, 0, 0, 0.65);
+        border: 1px solid #198754;
+        border-radius: 12px;
+        padding: 2rem;
+        max-width: 420px;
+        margin: auto;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        color: #fff;
+    }
+
+    .login-card h3 {
+        color: #20c997;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        color: #20c997;
+        font-weight: 500;
+    }
+
+    .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #198754;
+        color: #fff;
+    }
+
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #20c997;
+        box-shadow: 0 0 0 0.2rem rgba(32, 201, 151, 0.25);
+        color: #fff;
+    }
+
+    .btn-primary {
+        background-color: #20c997;
+        border: none;
+        font-weight: bold;
+        transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #198754;
+        transform: translateY(-2px);
+    }
+
+    .alert-danger {
+        background: rgba(255, 107, 107, 0.1);
+        border: 1px solid #ff6b6b;
+        color: #ff6b6b;
+    }
+
+    .login-card a {
+        color: #20c997;
+        text-decoration: none;
+    }
+
+    .login-card a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="login-card">
+        <h3>Login</h3>
+
+        {% if form.errors %}
+            <div class="alert alert-danger p-2 mt-2">
+                Invalid username or password.
+            </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+                {{ form.password }}
+                {% for error in form.password.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+                <div class="text-end">
+                    <a href="{% url 'password_reset' %}">Forgot Password?</a>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            Don’t have an account? <a href="{% url 'register' %}">Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

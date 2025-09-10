@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title">{{ snippet.title }}</h2>
+      <p class="card-text">
+        <strong>Created:</strong> {{ snippet.created_at|date:"M d, Y H:i" }}<br>
+        <strong>Updated:</strong> {{ snippet.updated_at|date:"M d, Y H:i" }}
+      </p>
+      <hr>
+
+      <!-- CODE BLOCK -->
+      <pre class="code-block">{{ snippet.code|escape }}</pre>
+
+      {% if snippet.description %}
+        <p class="mt-3">{{ snippet.description }}</p>
+      {% endif %}
+
+      {% if snippet.attachment %}
+        {% with snippet.attachment.url|lower as url %}
+          {% if ".jpg" in url or ".jpeg" in url or ".png" in url or ".gif" in url %}
+            <div class="mt-3">
+              <strong>Attachment:</strong><br>
+              <!-- Thumbnail -->
+              <img src="{{ snippet.attachment.url }}" class="img-thumbnail mt-2" style="max-height:150px; cursor:pointer;" alt="Snippet Attachment" data-bs-toggle="modal" data-bs-target="#attachmentModal">
+
+              <!-- Modal -->
+              <div class="modal fade" id="attachmentModal" tabindex="-1" aria-labelledby="attachmentModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="attachmentModalLabel">{{ snippet.title }} - Attachment</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                      <img src="{{ snippet.attachment.url }}" class="img-fluid" alt="Full Attachment">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <p>Attachment is not an image.</p>
+          {% endif %}
+        {% endwith %}
+      {% endif %}
+
+      {% if messages %}
+        <div class="mt-3">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if user.is_authenticated %}
+        {% if user.is_superuser or snippet.owner == user %}
+          <div class="mt-4">
+            <a href="{% url 'snippet_edit' snippet.pk %}" class="btn btn-primary me-2">Edit</a>
+            <a href="{% url 'snippet_delete' snippet.pk %}" class="btn btn-outline-danger me-2">Delete</a>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      <div class="mt-3">
+        <a href="{% url 'snippet_list' %}" class="btn btn-secondary">Back to List</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom styling for code block -->
+<style>
+  .code-block {
+    background-color: #2d2d2d;   /* dark background */
+    color: #f8f8f2;              /* light text */
+    padding: 1rem;
+    border-radius: 8px;
+    max-height: 400px;           /* vertical limit */
+    overflow-y: auto;            /* vertical scroll */
+    overflow-x: auto;            /* horizontal scroll for long lines */
+    font-family: monospace;
+    font-size: 0.9rem;
+    white-space: pre;            /* preserve formatting, no wrapping */
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+  }
+</style>
+{% endblock %}
